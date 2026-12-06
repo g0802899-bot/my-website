@@ -6,298 +6,53 @@
     <title>GameCharge - شحن الألعاب</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-        }
-
-        :root {
-            --primary: #6c5ce7;
-            --primary-dark: #4834d4;
-            --accent: #00d2d3;
-            --dark: #0a0a1a;
-            --dark-2: #151530;
-            --text: #ffffff;
-            --text-muted: #a0a0b0;
-        }
-
-        body {
-            background: var(--dark);
-            color: var(--text);
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* الهيدر */
-        header {
-            background: rgba(10, 10, 26, 0.95);
-            padding: 20px 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(108, 92, 231, 0.3);
-            backdrop-filter: blur(10px);
-        }
-
-        header .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: var(--text);
-        }
-
-        .logo span {
-            font-size: 1.8rem;
-        }
-
-        nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            margin-right: 25px;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--accent);
-        }
-
-        /* Hero */
-        .hero {
-            padding: 100px 0;
-            text-align: center;
-            background: radial-gradient(circle at center, rgba(108, 92, 231, 0.2), transparent 70%);
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            font-weight: 900;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 14px 40px;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.5);
-        }
-
-        /* الألعاب */
-        .games {
-            padding: 80px 0;
-        }
-
-        .games h2, .order h2 {
-            text-align: center;
-            font-size: 2.2rem;
-            margin-bottom: 40px;
-        }
-
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .game-card {
-            background: var(--dark-2);
-            padding: 30px 20px;
-            border-radius: 15px;
-            text-align: center;
-            border: 1px solid rgba(108, 92, 231, 0.2);
-            transition: transform 0.3s, border-color 0.3s;
-            cursor: pointer;
-        }
-
-        .game-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--primary);
-            box-shadow: 0 15px 40px rgba(108, 92, 231, 0.3);
-        }
-
-        .game-icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
-        }
-
-        .game-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 5px;
-        }
-
-        .game-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* نموذج الطلب */
-        .order {
-            padding: 80px 0;
-            background: var(--dark-2);
-        }
-
-        .subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 40px;
-        }
-
-        .order-form {
-            max-width: 700px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .form-group.full {
-            grid-column: 1 / -1;
-        }
-
-        .form-group label {
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            background: var(--dark);
-            border: 2px solid rgba(108, 92, 231, 0.3);
-            color: var(--text);
-            padding: 12px 15px;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-family: inherit;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
-        }
-
-        .form-group select option {
-            background: var(--dark);
-        }
-
-        button.btn-primary.full {
-            grid-column: 1 / -1;
-            padding: 16px;
-            font-size: 1.1rem;
-        }
-
-        /* رسالة النجاح */
-        .success-message {
-            display: none;
-            max-width: 700px;
-            margin: 30px auto 0;
-            background: rgba(0, 210, 211, 0.15);
-            border: 2px solid var(--accent);
-            color: var(--accent);
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-
-        .success-message.show {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* الفوتر */
-        footer {
-            background: var(--dark);
-            padding: 40px 0;
-            text-align: center;
-            border-top: 1px solid rgba(108, 92, 231, 0.3);
-            color: var(--text-muted);
-        }
-
-        footer p {
-            margin: 5px 0;
-        }
-
-        /* استجابة للجوال */
-        @media (max-width: 768px) {
-            nav {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .order-form {
-                grid-template-columns: 1fr;
-            }
-
-            .games h2, .order h2 {
-                font-size: 1.7rem;
-            }
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        :root { --primary: #6c5ce7; --primary-dark: #4834d4; --accent: #00d2d3; --dark: #0a0a1a; --dark-2: #151530; --text: #ffffff; --text-muted: #a0a0b0; }
+        body { background: var(--dark); color: var(--text); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: rgba(10, 10, 26, 0.95); padding: 20px 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(108, 92, 231, 0.3); backdrop-filter: blur(10px); }
+        header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--text); }
+        .logo span { font-size: 1.8rem; }
+        nav a { color: var(--text-muted); text-decoration: none; margin-right: 25px; font-weight: 600; transition: color 0.3s; }
+        nav a:hover { color: var(--accent); }
+        .hero { padding: 100px 0; text-align: center; background: radial-gradient(circle at center, rgba(108, 92, 231, 0.2), transparent 70%); }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; font-weight: 900; }
+        .hero h1 span { background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 30px; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 14px 40px; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; transition: transform 0.3s, box-shadow 0.3s; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(108, 92, 231, 0.5); }
+        .games { padding: 80px 0; }
+        .games h2, .order h2 { text-align: center; font-size: 2.2rem; margin-bottom: 40px; }
+        .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .game-card { background: var(--dark-2); padding: 30px 20px; border-radius: 15px; text-align: center; border: 1px solid rgba(108, 92, 231, 0.2); transition: transform 0.3s, border-color 0.3s; cursor: pointer; }
+        .game-card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: 0 15px 40px rgba(108, 92, 231, 0.3); }
+        .game-icon { font-size: 3rem; margin-bottom: 15px; }
+        .game-card h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .game-card p { color: var(--text-muted); font-size: 0.9rem; }
+        .order { padding: 80px 0; background: var(--dark-2); }
+        .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 40px; }
+        .order-form { max-width: 700px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { margin-bottom: 8px; font-weight: 600; color: var(--text); }
+        .form-group input, .form-group select, .form-group textarea { background: var(--dark); border: 2px solid rgba(108, 92, 231, 0.3); color: var(--text); padding: 12px 15px; border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.3s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2); }
+        .form-group select option { background: var(--dark); }
+        button.btn-primary.full { grid-column: 1 / -1; padding: 16px; font-size: 1.1rem; }
+        .success-message { display: none; max-width: 700px; margin: 30px auto 0; background: rgba(0, 210, 211, 0.15); border: 2px solid var(--accent); color: var(--accent); padding: 20px; border-radius: 10px; text-align: center; font-weight: 700; font-size: 1.1rem; }
+        .success-message.show { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        footer { background: var(--dark); padding: 40px 0; text-align: center; border-top: 1px solid rgba(108, 92, 231, 0.3); color: var(--text-muted); }
+        footer p { margin: 5px 0; }
+        @media (max-width: 768px) { nav { display: none; } .hero h1 { font-size: 2rem; } .order-form { grid-template-columns: 1fr; } .games h2, .order h2 { font-size: 1.7rem; } }
     </style>
 </head>
 <body>
 
-    <!-- الهيدر -->
     <header>
         <div class="container">
-            <div class="logo">
-                <span>🎮</span> GameCharge
-            </div>
+            <div class="logo"><span>🎮</span> GameCharge</div>
             <nav>
                 <a href="#home">الرئيسية</a>
                 <a href="#games">الألعاب</a>
@@ -307,7 +62,6 @@
         </div>
     </header>
 
-    <!-- القسم الرئيسي -->
     <section class="hero" id="home">
         <div class="container">
             <h1>اشحن ألعابك المفضلة <span>فوراً</span></h1>
@@ -316,46 +70,20 @@
         </div>
     </section>
 
-    <!-- الألعاب المتاحة -->
     <section class="games" id="games">
         <div class="container">
             <h2>الألعاب المتاحة</h2>
             <div class="games-grid">
-                <div class="game-card">
-                    <div class="game-icon">🎯</div>
-                    <h3>PUBG Mobile</h3>
-                    <p>شحن UC</p>
-                </div>
-                <div class="game-card">
-                    <div class="game-icon">⚔️</div>
-                    <h3>Free Fire</h3>
-                    <p>شحن جواهر</p>
-                </div>
-                <div class="game-card">
-                    <div class="game-icon">💎</div>
-                    <h3>Mobile Legends</h3>
-                    <p>شحن دايموندز</p>
-                </div>
-                <div class="game-card">
-                    <div class="game-icon">🏆</div>
-                    <h3>Call of Duty</h3>
-                    <p>شحن CP</p>
-                </div>
-                <div class="game-card">
-                    <div class="game-icon">🌟</div>
-                    <h3>Genshin Impact</h3>
-                    <p>شحن Genesis</p>
-                </div>
-                <div class="game-card">
-                    <div class="game-icon">🚀</div>
-                    <h3>Fortnite</h3>
-                    <p>شحن V-Bucks</p>
-                </div>
+                <div class="game-card"><div class="game-icon">🎯</div><h3>PUBG Mobile</h3><p>شحن UC</p></div>
+                <div class="game-card"><div class="game-icon">⚔️</div><h3>Free Fire</h3><p>شحن جواهر</p></div>
+                <div class="game-card"><div class="game-icon">💎</div><h3>Mobile Legends</h3><p>شحن دايموندز</p></div>
+                <div class="game-card"><div class="game-icon">🏆</div><h3>Call of Duty</h3><p>شحن CP</p></div>
+                <div class="game-card"><div class="game-icon">🌟</div><h3>Genshin Impact</h3><p>شحن Genesis</p></div>
+                <div class="game-card"><div class="game-icon">🚀</div><h3>Fortnite</h3><p>شحن V-Bucks</p></div>
             </div>
         </div>
     </section>
 
-    <!-- نموذج الطلب -->
     <section class="order" id="order">
         <div class="container">
             <h2>اطلب شحنك الآن</h2>
@@ -366,12 +94,10 @@
                     <label for="name">الاسم الكامل *</label>
                     <input type="text" id="name" name="name" required placeholder="أدخل اسمك">
                 </div>
-
                 <div class="form-group">
                     <label for="phone">رقم الهاتف *</label>
                     <input type="tel" id="phone" name="phone" required placeholder="مثال: 0912345678">
                 </div>
-
                 <div class="form-group">
                     <label for="game">اختر اللعبة *</label>
                     <select id="game" name="game" required>
@@ -384,12 +110,10 @@
                         <option value="Fortnite">Fortnite</option>
                     </select>
                 </div>
-
                 <div class="form-group">
                     <label for="playerId">ID اللاعب / معرّف الحساب *</label>
                     <input type="text" id="playerId" name="playerId" required placeholder="أدخل ID الحساب داخل اللعبة">
                 </div>
-
                 <div class="form-group">
                     <label for="amount">الفئة المطلوبة *</label>
                     <select id="amount" name="amount" required>
@@ -400,20 +124,17 @@
                         <option value="2000">2000 وحدة - 200 ر.س</option>
                     </select>
                 </div>
-
                 <div class="form-group full">
                     <label for="notes">ملاحظات إضافية</label>
                     <textarea id="notes" name="notes" rows="3" placeholder="أي تفاصيل إضافية..."></textarea>
                 </div>
-
-                <button type="submit" class="btn-primary full">إرسال الطلب 🚀</button>
+                <button type="submit" class="btn-primary full">إرسال الطلب عبر واتساب 🚀</button>
             </form>
 
             <div id="successMessage" class="success-message"></div>
         </div>
     </section>
 
-    <!-- الفوتر -->
     <footer id="contact">
         <div class="container">
             <p>© 2025 GameCharge - جميع الحقوق محفوظة</p>
@@ -422,73 +143,66 @@
     </footer>
 
     <script>
-        // نموذج الطلب
         const orderForm = document.getElementById('orderForm');
         const successMessage = document.getElementById('successMessage');
 
         orderForm.addEventListener('submit', function(e) {
             e.preventDefault();
 
-            const orderData = {
-                name: document.getElementById('name').value.trim(),
-                phone: document.getElementById('phone').value.trim(),
-                game: document.getElementById('game').value,
-                playerId: document.getElementById('playerId').value.trim(),
-                amount: document.getElementById('amount').value,
-                notes: document.getElementById('notes').value.trim(),
-                orderDate: new Date().toLocaleString('ar-SA')
-            };
+            // ⚠️ هام: ضع رقم الواتساب الخاص بك هنا (مع كود الدولة وبدون + أو مسافات)
+            const myWhatsAppNumber = "249xxxxxxxxx"; 
 
-            // التحقق من رقم الهاتف
-            if (orderData.phone.length < 9) {
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const game = document.getElementById('game').value;
+            const playerId = document.getElementById('playerId').value.trim();
+            const amount = document.getElementById('amount').value;
+            const notes = document.getElementById('notes').value.trim();
+
+            if (phone.length < 9) {
                 alert('⚠️ يرجى إدخال رقم هاتف صحيح');
                 return;
             }
 
-            saveOrder(orderData);
+            // تجهيز نص الرسالة
+            const messageText = `*طلب شحن جديد 🎮*%0A%0A` +
+                                `👤 *الاسم:* ${name}%0A` +
+                                `📞 *الهاتف:* ${phone}%0A` +
+                                `🎯 *اللعبة:* ${game}%0A` +
+                                `🆔 *ID اللاعب:* ${playerId}%0A` +
+                                `💎 *الفئة:* ${amount}%0A` +
+                                `📝 *ملاحظات:* ${notes ? notes : 'لا يوجد'}`;
 
+            // فتح الواتساب
+            const whatsappURL = `https://wa.me/${myWhatsAppNumber}?text=${messageText}`;
+            
+            // فتح الرابط في نافذة جديدة
+            window.open(whatsappURL, '_blank');
+
+            // عرض رسالة النجاح
             successMessage.classList.add('show');
-            successMessage.innerHTML = `✅ تم استلام طلبك بنجاح يا ${orderData.name}!<br>
-                <span style="font-size:0.9rem;font-weight:400;">
-                سنتواصل معك على الرقم: ${orderData.phone}
-                </span>`;
-
+            successMessage.innerHTML = `✅ تم تجهيز طلبك!<br><span style="font-size:0.9rem;font-weight:400;">يرجى إرسال الرسالة في الواتساب لإتمام الطلب.</span>`;
+            
             orderForm.reset();
 
             setTimeout(() => {
                 successMessage.classList.remove('show');
             }, 8000);
-
-            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
 
-        // حفظ الطلبات في localStorage
-        function saveOrder(order) {
-            let orders = JSON.parse(localStorage.getItem('gameOrders') || '[]');
-            orders.push(order);
-            localStorage.setItem('gameOrders', JSON.stringify(orders));
-            console.log('📦 طلب جديد تم حفظه:', order);
-            console.log('📋 إجمالي الطلبات:', orders.length);
-        }
-
-        // اختيار لعبة بالضغط على البطاقة
         document.querySelectorAll('.game-card').forEach(card => {
             card.addEventListener('click', () => {
                 const gameName = card.querySelector('h3').textContent;
                 const gameSelect = document.getElementById('game');
-
                 for (let option of gameSelect.options) {
                     if (option.value === gameName) {
                         gameSelect.value = gameName;
                         break;
                     }
                 }
-
                 document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
             });
         });
-
-        console.log('🎮 GameCharge جاهز للعمل!');
     </script>
 </body>
 </html>
